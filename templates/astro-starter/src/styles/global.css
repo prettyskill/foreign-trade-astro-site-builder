@@ -234,7 +234,8 @@ ul {
   flex-wrap: wrap;
   gap: 6px 18px;
   min-height: 38px;
-  padding: 4px 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 .topbar a:hover {
   color: #fff;
