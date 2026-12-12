@@ -1,0 +1,41 @@
+---
+import { t } from '../i18n';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  lang: string;
+  items: Crumb[];
+  jsonLd?: boolean;
+}
+
+const { lang, items, jsonLd = true } = Astro.props;
+const labels = t(lang);
+const site = Astro.site ?? new URL('https://example.com');
+const all: Crumb[] = [{ label: labels.breadcrumbHome, href: `/${lang}/` }, ...items];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, site).href } : {}),
+  })),
+};
+---
+
+<nav class="container crumbs" aria-label="Breadcrumb">
+  {all.map((c, i) => (
+    <>
+      {i > 0 && <span>/</span>}
+      {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span style="padding:0">{c.label}</span>}
+    </>
+  ))}
+</nav>
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

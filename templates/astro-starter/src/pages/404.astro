@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  lang="en"
+  title="404 — Page not found"
+  description="This page does not exist."
+  noindex={true}
+>
+  <section class="container notfound">
+    <p class="mono">404</p>
+    <h1 style="margin:18px 0 12px">This page does not exist</h1>
+    <p class="lead" style="margin:0 auto 26px">
+      The link may be outdated. Try the reactor range, or send us your process conditions directly.
+    </p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn--primary" href="/en/">Back to home</a>
+      <a class="btn btn--ghost" href="/en/products/">View reactors</a>
+    </div>
+    <p class="mono" style="margin-top:34px;font-size:0.8rem;color:var(--muted)">{SITE.brandFull}</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{BRAND_FULL}} | {{PRIMARY_KEYWORD}}</title>
+<style>
+/* ============ 方案 4 · Apple Minimal（首选） ============
+   纯白 + 近黑 #1d1d1f + Apple 蓝 #0071e3 | 极致留白 | 零装饰
+   适配：所有品类通用最快上线版 —— 不依赖图片、系统字体、无渐变无重阴影
+   ========================================================== */
+:root{
+  --c-bg:#ffffff; --c-surface:#f5f5f7; --c-ink:#1d1d1f; --c-muted:#6e6e73;
+  --c-faint:#86868b; --c-accent:#0071e3; --c-border:#d2d2d7;
+  --radius:12px; --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Inter","Microsoft YaHei",sans-serif;
+  color:var(--c-ink);background:var(--c-bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-size:17px;letter-spacing:-.01em}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{line-height:1.1;font-weight:600;letter-spacing:-.02em}
+section{padding:104px 0}
+.sec-head{margin-bottom:56px;max-width:680px}
+.sec-head .kicker{color:var(--c-accent);font-size:13px;font-weight:600;
+  letter-spacing:.04em;margin-bottom:14px}
+.sec-head h2{font-size:clamp(30px,4.4vw,48px);font-weight:600}
+.sec-head p{color:var(--c-muted);margin-top:16px;font-size:19px;max-width:620px}
+
+/* 提示条 */
+.notice{background:#fbfbfd;color:var(--c-faint);text-align:center;padding:10px 16px;
+  font-size:13px;border-bottom:1px solid var(--c-border)}
+
+/* 顶部工具条 */
+.topbar{background:var(--c-bg);color:var(--c-muted);font-size:13px;border-bottom:1px solid var(--c-border)}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;
+  height:38px;gap:20px;flex-wrap:wrap}
+.topbar a{color:var(--c-muted)}
+.topbar a:hover{color:var(--c-ink)}
+.topbar-l{display:flex;gap:22px}
+.lang a,.lang span{padding:0 8px;border-left:1px solid var(--c-border);color:var(--c-muted)}
+.lang a:first-child,.lang span:first-child{border-left:0}
+.lang .on{color:var(--c-accent);font-weight:600}
+
+/* 导航 —— 半透明毛玻璃，Apple 标志 */
+.nav{background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--c-border);
+  position:sticky;top:0;z-index:100}
+.nav .container{display:flex;align-items:center;height:52px;gap:30px}
+.logo{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.menu{display:flex;gap:30px;margin-left:auto;font-size:14px;color:var(--c-muted)}
+.menu a{padding:6px 0;transition:.18s}
+.menu a:hover{color:var(--c-ink)}
+.btn{display:inline-block;padding:8px 18px;font-weight:400;font-size:14px;
+  border-radius:980px;transition:.18s;cursor:pointer;border:0;color:#fff;background:var(--c-accent)}
+.btn:hover{background:#0077ed}
+.btn-o{color:var(--c-accent);background:transparent;padding:6px 4px;font-size:14px}
+.btn-o:hover{text-decoration:underline}
+.burger{display:none;background:0;border:0;font-size:24px;cursor:pointer;margin-left:auto;color:var(--c-ink)}
+
+/* Hero —— 纯排版驱动，零图片依赖 */
+.hero{padding:130px 0 110px;text-align:center}
+.hero .kicker{display:inline-block;color:var(--c-accent);font-size:15px;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:600;letter-spacing:-.03em;max-width:14ch;margin:0 auto 22px}
+.hero .lead{font-size:clamp(19px,2.4vw,24px);color:var(--c-muted);max-width:560px;margin:0 auto 34px;font-weight:400}
+.hero-cta{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-size:17px}
+.hero-cta a{color:var(--c-accent)}
+.hero-cta a:hover{text-decoration:underline}
+.hero-cta .chev::after{content:" ›";font-weight:400}
+
+/* 数据条 —— 极简分隔，无底色 */
+.trust{border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);padding:54px 0}
+.trust .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{text-align:center;padding:0 18px;border-left:1px solid var(--c-border)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-size:clamp(28px,4vw,44px);font-weight:600;line-height:1.05;color:var(--c-ink)}
+.trust span{font-size:13px;color:var(--c-faint);margin-top:8px;display:block}
+
+/* 产品网格 —— 白卡细边，无阴影 */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--c-border);background:#fff;border-radius:var(--radius);overflow:hidden;transition:.2s}
+.card:hover{border-color:#b9b9be}
+.card .ph{aspect-ratio:4/3;background:var(--c-surface);display:flex;align-items:center;
+  justify-content:center;color:var(--c-faint);font-size:12px;text-align:center;padding:14px;
+  border-bottom:1px solid var(--c-border)}
+.card-b{padding:24px}
+.card-b h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.card-b p{color:var(--c-muted);font-size:15px;margin-bottom:14px}
+.card-b a{color:var(--c-accent);font-weight:400;font-size:15px}
+.card-b a:hover{text-decoration:underline}
+
+/* 能力 */
+.cap{background:var(--c-surface)}
+.cap-item{padding:30px 0;border-top:1px solid var(--c-border)}
+.cap-item:first-child{border-top:0}
+.cap-item .n{font-size:13px;font-weight:600;color:var(--c-accent);margin-bottom:10px}
+.cap-item h3{font-size:22px;font-weight:600;margin-bottom:8px}
+.cap-item p{color:var(--c-muted);font-size:16px;max-width:640px}
+
+/* 认证 */
+.certs{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.cert{width:140px;text-align:center}
+.cert .ph{aspect-ratio:3/4;background:var(--c-surface);border:1px solid var(--c-border);
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  color:var(--c-faint);font-size:11px;margin-bottom:10px;padding:10px}
+.cert b{font-size:14px;font-weight:500}
+
+/* 案例 */
+.case .sec-head h2,.case .sec-head p{color:var(--c-ink)}
+.case-card{border:1px solid var(--c-border);border-radius:var(--radius);background:#fff;overflow:hidden}
+.case-card .ph{aspect-ratio:16/10;background:var(--c-surface);display:flex;align-items:center;
+  justify-content:center;color:var(--c-faint);font-size:12px;padding:14px;text-align:center}
+.case-b{padding:24px}
+.case-b .tag{display:inline-block;color:var(--c-accent);font-size:13px;font-weight:600;margin-bottom:10px}
+.case-b h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.case-b p{color:var(--c-muted);font-size:15px}
+
+/* 询盘 */
+.cta-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.cta-l h2{font-size:clamp(30px,4vw,44px);font-weight:600;margin-bottom:16px}
+.cta-l p{color:var(--c-muted);margin-bottom:28px;font-size:19px}
+.cta-l ul{list-style:none;display:grid;gap:14px}
+.cta-l li{padding-left:26px;position:relative;font-size:16px;color:var(--c-ink)}
+.cta-l li::before{content:"✓";position:absolute;left:0;color:var(--c-accent);font-weight:600}
+form{background:var(--c-surface);padding:34px;border-radius:var(--radius)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,textarea,select{width:100%;padding:14px 15px;border:1px solid var(--c-border);
+  border-radius:12px;font:inherit;font-size:16px;margin-bottom:14px;background:#fff;color:var(--c-ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--c-accent)}
+form button{width:100%;padding:15px;background:var(--c-accent);color:#fff;border:0;
+  font:inherit;font-weight:400;font-size:17px;cursor:pointer;border-radius:980px}
+form button:hover{background:#0077ed}
+.fmsg{margin-top:14px;font-size:14px;text-align:center;min-height:20px;color:var(--c-muted)}
+
+/* 页脚 */
+footer{background:var(--c-surface);color:var(--c-faint);padding:56px 0 0;font-size:13px;line-height:1.7}
+.fgrid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px}
+footer h4{color:var(--c-muted);font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:14px}
+footer .flogo{font-size:20px;font-weight:600;color:var(--c-ink);margin-bottom:12px}
+footer a{display:block;padding:4px 0;color:var(--c-faint)}
+footer a:hover{color:var(--c-ink);text-decoration:underline}
+.copy{border-top:1px solid var(--c-border);padding:22px 0;text-align:center;font-size:12px;color:var(--c-faint)}
+
+/* WhatsApp */
+.wa{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;z-index:900;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);transition:.2s}
+.wa:hover{transform:scale(1.06)}
+
+@media(max-width:960px){
+  .g3{grid-template-columns:1fr 1fr}
+  .cta-wrap{grid-template-columns:1fr;gap:40px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:72px 0}
+  .menu{display:none;position:absolute;top:52px;left:0;right:0;background:rgba(255,255,255,.96);
+    flex-direction:column;gap:0;padding:12px 22px;border-bottom:1px solid var(--c-border)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 0;border-bottom:1px solid var(--c-border);color:var(--c-ink)}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .g3{grid-template-columns:1fr}
+  .trust .container{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0}
+  .f2{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:26px}
+  .topbar-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">预览模式 · 方案 4「Apple Minimal」首选极简风 — 数据与图片为示例，确认方案后将替换为真实内容</div>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-l">
+      <a href="mailto:{{EMAIL}}">✉ {{EMAIL}}</a>
+      <a href="tel:{{PHONE}}">☎ {{PHONE}}</a>
+    </div>
+    <div class="lang">
+      <span class="on" data-lang="en">EN</span><a href="#" data-lang="zh">中文</a>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a class="logo" href="#">{{BRAND_SHORT}}</a>
+    <div class="menu" id="menu">
+      <a href="#products">Products</a>
+      <a href="#capability">Capability</a>
+      <a href="#certs">Certifications</a>
+      <a href="#cases">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Get a Quote</a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="kicker">Since {{FOUNDED}} · {{EXPORT_COUNTRIES}} Countries Served</span>
+    <h1 data-en="{{H1_EN}}" data-zh="{{H1_CN}}">{{H1_EN}}</h1>
+    <p class="lead" data-en="{{SUBTITLE_EN}}" data-zh="{{SUBTITLE_CN}}">{{SUBTITLE_EN}}</p>
+    <div class="hero-cta">
+      <a class="chev" href="#contact">Request a Quote</a>
+      <a class="chev" href="#products">View Product Range</a>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="container">
+    <div><b>{{FOUNDED}}</b><span>Established</span></div>
+    <div><b>{{FACTORY_AREA}}</b><span>Factory Area</span></div>
+    <div><b>{{ANNUAL_OUTPUT}}</b><span>Annual Output</span></div>
+    <div><b>{{EXPORT_COUNTRIES}}+</b><span>Countries Served</span></div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">What We Make</div>
+      <h2>{{PRIMARY_KEYWORD}} — Full Product Range</h2>
+      <p>Produced in-house with full process control. Custom specifications, OEM and ODM available.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <div class="ph">产品图 1200×900<br>product-{{SLUG}}-01.webp</div>
+        <div class="card-b">
+          <h3>{{PRODUCT_1_NAME}}</h3>
+          <p>{{PRODUCT_1_SPEC}}</p>
+          <a href="#contact">Inquire &rsaquo;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">产品图 1200×900<br>product-{{SLUG}}-02.webp</div>
+        <div class="card-b">
+          <h3>{{PRODUCT_2_NAME}}</h3>
+          <p>{{PRODUCT_2_SPEC}}</p>
+          <a href="#contact">Inquire &rsaquo;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">产品图 1200×900<br>product-{{SLUG}}-03.webp</div>
+        <div class="card-b">
+          <h3>{{PRODUCT_3_NAME}}</h3>
+          <p>{{PRODUCT_3_SPEC}}</p>
+          <a href="#contact">Inquire &rsaquo;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cap" id="capability">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Why {{BRAND_SHORT}}</div>
+      <h2>Built for Reliable Bulk Supply</h2>
+    </div>
+    <div class="cap-item"><div class="n">01</div><h3>Full In-House Production</h3>
+      <p>No outsourcing. Complete control from raw material to finished goods.</p></div>
+    <div class="cap-item"><div class="n">02</div><h3>12-Hour Response</h3>
+      <p>Dedicated English-speaking sales team, Mon–Sat GMT+8.</p></div>
+    <div class="cap-item"><div class="n">03</div><h3>Certified Quality</h3>
+      <p>{{CERT_LIST}} — audited annually by third-party bodies.</p></div>
+    <div class="cap-item"><div class="n">04</div><h3>{{LEAD_TIME}} Lead Time</h3>
+      <p>For standard orders. Rush production available on request.</p></div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="container">
+    <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="kicker">Certifications</div>
+      <h2>Audited &amp; Certified</h2>
+    </div>
+    <div class="certs">
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>ISO 9001:2015</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_2}}</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_3}}</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_4}}</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="cases">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Recent Projects</div>
+      <h2>Delivered Worldwide</h2>
+      <p>Client names available on request under NDA.</p>
+    </div>
+    <div class="grid g3">
+      <article class="case-card">
+        <div class="ph">案例现场图 1600×1000</div>
+        <div class="case-b"><span class="tag">{{CASE_1_REGION}}</span>
+          <h3>{{CASE_1_TITLE}}</h3><p>{{CASE_1_DESC}}</p></div>
+      </article>
+      <article class="case-card">
+        <div class="ph">案例现场图 1600×1000</div>
+        <div class="case-b"><span class="tag">{{CASE_2_REGION}}</span>
+          <h3>{{CASE_2_TITLE}}</h3><p>{{CASE_2_DESC}}</p></div>
+      </article>
+      <article class="case-card">
+        <div class="ph">案例现场图 1600×1000</div>
+        <div class="case-b"><span class="tag">{{CASE_3_REGION}}</span>
+          <h3>{{CASE_3_TITLE}}</h3><p>{{CASE_3_DESC}}</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container cta-wrap">
+    <div class="cta-l">
+      <h2>Get a Factory-Direct Quote</h2>
+      <p>Tell us your specifications and quantity. Our engineering team reviews every
+         inquiry and replies with pricing, lead time and packaging details.</p>
+      <ul>
+        <li>Reply within 12 hours, Mon–Sat</li>
+        <li>Samples available before bulk orders</li>
+        <li>FOB / CIF / EXW terms supported</li>
+        <li>OEM &amp; ODM customization welcome</li>
+      </ul>
+    </div>
+    <form id="inq">
+      <div class="f2">
+        <input name="name" placeholder="Your Name *" required>
+        <input name="company" placeholder="Company">
+      </div>
+      <div class="f2">
+        <input name="country" placeholder="Country/Region *" required>
+        <input type="email" name="email" placeholder="Business Email *" required>
+      </div>
+      <div class="f2">
+        <input type="tel" name="whatsapp" placeholder="WhatsApp / Phone">
+        <input name="quantity" placeholder="Estimated Quantity">
+      </div>
+      <input name="product" placeholder="Product of Interest">
+      <textarea name="message" rows="4" placeholder="Tell us your requirements..."></textarea>
+      <button type="submit">Send Inquiry</button>
+      <p class="fmsg" id="fmsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div class="flogo">{{BRAND_SHORT}}</div>
+        <p style="color:var(--c-muted)">{{BRAND_FULL}}</p>
+        <p style="margin-top:12px">{{ADDRESS}}</p>
+      </div>
+      <div><h4>Products</h4>
+        <a href="#">{{PRODUCT_1_NAME}}</a><a href="#">{{PRODUCT_2_NAME}}</a><a href="#">{{PRODUCT_3_NAME}}</a></div>
+      <div><h4>Company</h4>
+        <a href="#">About Us</a><a href="#">Projects</a><a href="#">FAQ</a><a href="#">Contact</a></div>
+      <div><h4>Contact</h4>
+        <a href="mailto:{{EMAIL}}">{{EMAIL}}</a><a href="tel:{{PHONE}}">{{PHONE}}</a>
+        <a href="https://wa.me/{{WHATSAPP}}">WhatsApp</a><a href="{{LINKEDIN}}">LinkedIn</a></div>
+    </div>
+    <div class="copy">&copy; 2026 {{BRAND_FULL}}. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1-.7 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 0 0-1 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+document.getElementById('burger').onclick=function(){document.getElementById('menu').classList.toggle('open')};
+document.querySelectorAll('.menu a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('open')}});
+document.querySelectorAll('.lang [data-lang]').forEach(function(el){
+  el.onclick=function(e){
+    e.preventDefault();
+    var lang=el.dataset.lang;
+    document.querySelectorAll('.lang [data-lang]').forEach(function(x){x.classList.toggle('on',x===el)});
+    document.querySelectorAll('[data-en]').forEach(function(n){
+      var v=lang==='zh'?n.dataset.zh:n.dataset.en; if(v)n.textContent=v;});
+  };
+});
+document.getElementById('inq').onsubmit=function(e){
+  e.preventDefault();
+  var m=document.getElementById('fmsg');
+  m.textContent='✓ 预览模式：表单交互正常。正式上线后将真实提交至你的邮箱/数据库。';
+  m.style.color='#0071e3';
+};
+</script>
+</body>
+</html>

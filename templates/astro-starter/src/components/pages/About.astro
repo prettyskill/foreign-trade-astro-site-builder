@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t } from '../../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = `${labels.about} | ${SITE.brandShort}`;
+const description =
+  lang === 'zh'
+    ? `${SITE.brandShort}：${SITE.foundedYear} 年成立，${SITE.factoryArea} 厂房，年产能 ${SITE.annualOutput}，出口 ${SITE.exportCountries} 个国家，按 ASME VIII Div.1 / GB/T 150 制造。`
+    : `${SITE.brandShort}: founded ${SITE.foundedYear}, ${SITE.factoryArea} factory, ${SITE.annualOutput}, exporting to ${SITE.exportCountries} countries, manufacturing to ASME VIII Div.1 / GB/T 150.`;
+
+const certs = [
+  { name: 'ISO 9001:2015', body: 'Quality management system' },
+  { name: 'ASME VIII Div.1', body: 'Pressure vessel design basis' },
+  { name: 'GB/T 150', body: 'China pressure vessel code' },
+  { name: 'EN 10204 3.1', body: 'Material certificate, heat-number traceable' },
+  { name: 'PED 2014/68/EU', body: 'On request, via notified body' },
+  { name: 'Class III licence', body: 'China pressure vessel manufacturing' },
+];
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.about }]} />
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{labels.about}</p>
+      <h1>{SITE.brandFull}</h1>
+      <p>
+        {lang === 'zh'
+          ? `${SITE.foundedYear} 年建厂，做的是"按工艺条件定制反应釜"这一件事：压力容器设计、卷制、焊接、无损检测、抛光、试压、发运，全流程在自己厂内完成。`
+          : `Building to order since ${SITE.foundedYear}. One product line, done end to end in our own shop: pressure-vessel design, rolling, welding, NDT, polishing, pressure testing and export packing.`}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>{lang === 'zh' ? '我们怎么接一个单' : 'How an order actually runs'}</h2>
+        <p class="lead" style="margin-top:14px">
+          {lang === 'zh'
+            ? '客户给工艺条件 → 我们核算釜型、材质、搅拌、换热与密封 → 出图纸与报价 → 图纸会审确认 → 排产 → 过程检验 → 出厂验收 → 发运文件。'
+            : 'Process conditions in → we size vessel, material, agitation, heat transfer and sealing → drawing and quotation → drawing review sign-off → production → in-process inspection → factory acceptance → shipping documents.'}
+        </p>
+        <p>
+          {lang === 'zh'
+            ? '最容易出问题的不是车间，是前面那一步：客户没说清介质里的氯离子浓度，或设计压力没留反应失控的余量。这类问题在图纸阶段问清楚，比在客户现场返工便宜得多。'
+            : 'The expensive mistakes happen before the workshop: chloride concentration left out of the medium data, or a design pressure with no margin for reaction runaway. Raising those at drawing stage costs nothing; discovering them on site costs a shutdown.'}
+        </p>
+        <div class="chips">
+          <span class="chip">{SITE.employees} employees</span>
+          <span class="chip">{SITE.factoryArea}</span>
+          <span class="chip">{SITE.annualOutput}</span>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:1.25rem;margin-bottom:16px">{labels.certifications}</h2>
+        <table class="spec-table">
+          <tbody>
+            {certs.map((c) => (
+              <tr>
+                <th style="width:46%">{c.name}</th>
+                <td style="font-family:var(--font);font-size:0.88rem;color:var(--ink-3)">{c.body}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:12px">
+          {lang === 'zh'
+            ? '证书编号与扫描件在商务阶段提供；第三方检验（SGS / TÜV / BV）可按客户要求安排。'
+            : 'Certificate numbers and scans are provided at commercial stage. Third-party inspection (SGS / TÜV / BV) can be arranged on request.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="about" />
+</BaseLayout>

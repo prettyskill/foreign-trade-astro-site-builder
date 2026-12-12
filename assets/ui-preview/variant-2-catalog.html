@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{BRAND_FULL}} | {{PRIMARY_KEYWORD}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 方案 2 · Clean Catalog ============
+   深海蓝 + 天蓝 | 中等密度 | 8px 圆角 | 品类九宫格直达
+   适配：消费品 / 家居 / 礼品 / 酒店用品 —— SKU 多，客户要快速定位品类
+   ================================================= */
+:root{
+  --c-bg:#fff; --c-surface:#F4F7FA; --c-primary:#0B3C5D; --c-primary-2:#0F4E76;
+  --c-accent:#328CC1; --c-text:#16212B; --c-muted:#68757F; --c-border:#DFE7ED;
+  --radius:8px; --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  color:var(--c-text);background:var(--c-bg);line-height:1.68;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{line-height:1.24;font-weight:800;letter-spacing:-.015em}
+section{padding:72px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .kicker{color:var(--c-accent);font-size:12px;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+.sec-head h2{font-size:clamp(26px,3.3vw,38px);color:var(--c-primary)}
+.sec-head p{color:var(--c-muted);margin:12px auto 0;max-width:620px}
+.notice{background:#FEF3C7;color:#78350F;text-align:center;padding:9px 16px;font-size:13px;font-weight:600}
+
+.topbar{background:var(--c-primary);color:#c3d6e3;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;height:40px;flex-wrap:wrap;gap:16px}
+.topbar a:hover{color:#fff}
+.topbar-l{display:flex;gap:22px}
+.lang a,.lang span{padding:0 8px;border-left:1px solid rgba(255,255,255,.22)}
+.lang a:first-child,.lang span:first-child{border-left:0}
+.lang .on{color:#7FC4EC;font-weight:700}
+
+.nav{background:#fff;box-shadow:0 1px 0 var(--c-border);position:sticky;top:0;z-index:100}
+.nav .container{display:flex;align-items:center;height:74px;gap:32px}
+.logo{font-size:24px;font-weight:800;color:var(--c-primary);letter-spacing:-.03em}
+.logo em{color:var(--c-accent);font-style:normal}
+.menu{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:600}
+.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.18s}
+.menu a:hover{color:var(--c-accent);border-color:var(--c-accent)}
+.btn{display:inline-block;padding:13px 26px;font-weight:700;font-size:15px;
+  border-radius:var(--radius);transition:.2s;cursor:pointer;border:0}
+.btn-p{background:var(--c-accent);color:#fff;box-shadow:0 4px 14px rgba(50,140,193,.32)}
+.btn-p:hover{background:#2878a8;transform:translateY(-2px)}
+.btn-o{border:2px solid rgba(255,255,255,.6);color:#fff}
+.btn-o:hover{background:#fff;color:var(--c-primary)}
+.burger{display:none;background:0;border:0;font-size:26px;cursor:pointer;margin-left:auto;color:var(--c-primary)}
+
+.hero{background:linear-gradient(155deg,#0B3C5D 0%,#0F4E76 55%,#146089 100%);
+  color:#fff;padding:84px 0 70px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(50,140,193,.42),transparent 68%)}
+.hero .container{position:relative;z-index:2}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);padding:7px 16px;
+  border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);max-width:900px;margin:0 auto 18px}
+.hero .lead{font-size:clamp(16px,1.8vw,19px);color:#c3d6e3;max-width:660px;margin:0 auto 32px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.trust{background:#fff;margin-top:-38px;position:relative;z-index:5;padding:0 0 8px}
+.trust .container{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;
+  border-radius:var(--radius);box-shadow:0 10px 40px rgba(11,60,93,.13);overflow:hidden}
+.trust div{padding:26px 16px;text-align:center;border-left:1px solid var(--c-border)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-size:clamp(22px,2.8vw,32px);color:var(--c-primary);font-weight:800}
+.trust span{font-size:12px;color:var(--c-muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* 品类九宫格 —— 本方案核心 */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{border-radius:var(--radius);overflow:hidden;background:#fff;
+  border:1px solid var(--c-border);transition:.22s}
+.cat:hover{box-shadow:0 14px 36px rgba(11,60,93,.15);transform:translateY(-4px);border-color:var(--c-accent)}
+.cat .ph{aspect-ratio:4/3;background:var(--c-surface);display:flex;align-items:center;
+  justify-content:center;color:#9BAAB6;font-size:12px;text-align:center;padding:14px}
+.cat-b{padding:20px}
+.cat-b h3{font-size:17px;color:var(--c-primary);margin-bottom:6px}
+.cat-b p{color:var(--c-muted);font-size:14px;margin-bottom:12px}
+.cat-b a{color:var(--c-accent);font-weight:700;font-size:14px}
+
+/* 服务流程 */
+.flow{background:var(--c-surface)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:#fff;border-radius:var(--radius);padding:28px 22px;text-align:center;position:relative}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--c-accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin:0 auto 16px}
+.step h3{font-size:16px;color:var(--c-primary);margin-bottom:8px}
+.step p{color:var(--c-muted);font-size:14px}
+
+/* 认证 */
+.certs{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.cert{width:145px;text-align:center}
+.cert .ph{aspect-ratio:3/4;background:var(--c-surface);border:1px solid var(--c-border);
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  color:#9BAAB6;font-size:11px;margin-bottom:10px;padding:10px}
+.cert b{font-size:13px;color:var(--c-primary)}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.fq{border:1px solid var(--c-border);border-radius:var(--radius);margin-bottom:12px;background:#fff;overflow:hidden}
+.fq h3{font-size:16px;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;color:var(--c-primary);gap:16px}
+.fq h3::after{content:"+";font-size:24px;color:var(--c-accent);font-weight:400;flex-shrink:0}
+.fq.open h3::after{content:"−"}
+.fq p{padding:0 22px 20px;color:var(--c-muted);font-size:15px;display:none}
+.fq.open p{display:block}
+
+/* 询盘 */
+.cta{background:linear-gradient(150deg,#0B3C5D,#0F4E76);color:#fff}
+.cta-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:start}
+.cta-l h2{font-size:clamp(26px,3.3vw,38px);margin-bottom:16px}
+.cta-l p{color:#c3d6e3;margin-bottom:24px}
+.cta-l ul{list-style:none;display:grid;gap:11px}
+.cta-l li{padding-left:26px;position:relative;font-size:15px;color:#dbe8f1}
+.cta-l li::before{content:"✓";position:absolute;left:0;color:#7FC4EC;font-weight:800}
+form{background:#fff;padding:30px;border-radius:var(--radius);box-shadow:0 16px 48px rgba(0,0,0,.2)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,textarea{width:100%;padding:13px 14px;border:1px solid var(--c-border);
+  border-radius:var(--radius);font:inherit;font-size:15px;margin-bottom:14px;color:var(--c-text)}
+input:focus,textarea:focus{outline:0;border-color:var(--c-accent);box-shadow:0 0 0 3px rgba(50,140,193,.14)}
+form button{width:100%;padding:15px;background:var(--c-accent);color:#fff;border:0;
+  border-radius:var(--radius);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+form button:hover{background:#2878a8}
+.fmsg{margin-top:12px;font-size:14px;text-align:center;min-height:20px}
+
+footer{background:#08293F;color:#93A8B6;padding:54px 0 0;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px}
+footer h4{color:#fff;font-size:14px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:16px}
+footer .flogo{font-size:24px;font-weight:800;color:#fff;margin-bottom:14px}
+footer .flogo em{color:var(--c-accent);font-style:normal}
+footer a{display:block;padding:5px 0}
+footer a:hover{color:#7FC4EC}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;text-align:center;font-size:13px;color:#6D8496}
+
+.wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;z-index:900;
+  box-shadow:0 6px 20px rgba(0,0,0,.26);transition:.2s}
+.wa:hover{transform:scale(1.08)}
+
+@media(max-width:960px){
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cta-wrap{grid-template-columns:1fr;gap:32px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:50px 0}
+  .menu{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;
+    gap:0;padding:12px 24px;box-shadow:0 12px 24px rgba(0,0,0,.1)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 0;border-bottom:1px solid var(--c-border)}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .cats,.steps{grid-template-columns:1fr}
+  .trust .container{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0}
+  .f2{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:26px}
+  .topbar-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">预览模式 · 方案 2「Clean Catalog」— 数据与图片为示例，确认方案后将替换为真实内容</div>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-l">
+      <a href="mailto:{{EMAIL}}">✉ {{EMAIL}}</a>
+      <a href="tel:{{PHONE}}">☎ {{PHONE}}</a>
+      <span>Mon–Sat 9:00–18:00 GMT+8</span>
+    </div>
+    <div class="lang"><span class="on" data-lang="en">EN</span><a href="#" data-lang="zh">中文</a></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a class="logo" href="#">{{BRAND_SHORT}}<em>®</em></a>
+    <div class="menu" id="menu">
+      <a href="#cats">Products</a><a href="#flow">How We Work</a>
+      <a href="#certs">Certifications</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-p" href="#contact">Request Quote</a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="kicker">{{EXPORT_COUNTRIES}}+ Countries · Since {{FOUNDED}}</span>
+    <h1 data-en="{{H1_EN}}" data-zh="{{H1_CN}}">{{H1_EN}}</h1>
+    <p class="lead" data-en="{{SUBTITLE_EN}}" data-zh="{{SUBTITLE_CN}}">{{SUBTITLE_EN}}</p>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#contact">Get a Quote</a>
+      <a class="btn btn-o" href="#cats">Browse Catalog</a>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="container">
+    <div><b>{{FOUNDED}}</b><span>Established</span></div>
+    <div><b>{{FACTORY_AREA}}</b><span>Factory Area</span></div>
+    <div><b>{{ANNUAL_OUTPUT}}</b><span>Monthly Output</span></div>
+    <div><b>{{EXPORT_COUNTRIES}}+</b><span>Countries</span></div>
+  </div>
+</div>
+
+<section id="cats">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Product Categories</div>
+      <h2>Find Your Category</h2>
+      <p>Full catalog available on request. All items support OEM customization and private labeling.</p>
+    </div>
+    <div class="cats">
+      <!-- REPEAT: 建议 6–9 个品类 -->
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-01.webp</div>
+        <div class="cat-b"><h3>{{CAT_1_NAME}}</h3><p>{{CAT_1_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-02.webp</div>
+        <div class="cat-b"><h3>{{CAT_2_NAME}}</h3><p>{{CAT_2_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-03.webp</div>
+        <div class="cat-b"><h3>{{CAT_3_NAME}}</h3><p>{{CAT_3_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-04.webp</div>
+        <div class="cat-b"><h3>{{CAT_4_NAME}}</h3><p>{{CAT_4_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-05.webp</div>
+        <div class="cat-b"><h3>{{CAT_5_NAME}}</h3><p>{{CAT_5_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+      <article class="cat"><div class="ph">品类图 1200×900<br>product-{{SLUG}}-06.webp</div>
+        <div class="cat-b"><h3>{{CAT_6_NAME}}</h3><p>{{CAT_6_SPEC}}</p><a href="#contact">View &amp; Inquire &rarr;</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="container">
+    <div class="sec-head"><div class="kicker">How We Work</div><h2>From Inquiry to Delivery</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Send Inquiry</h3>
+        <p>Share your specs, quantity and target market. Reply within 12 hours.</p></div>
+      <div class="step"><div class="num">2</div><h3>Sample &amp; Approve</h3>
+        <p>Free samples for qualified buyers. Custom samples in 7–10 days.</p></div>
+      <div class="step"><div class="num">3</div><h3>Bulk Production</h3>
+        <p>{{LEAD_TIME}} lead time with photo updates at each production stage.</p></div>
+      <div class="step"><div class="num">4</div><h3>QC &amp; Shipping</h3>
+        <p>Third-party inspection welcome. FOB / CIF / EXW supported.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="container">
+    <div class="sec-head"><div class="kicker">Compliance</div><h2>Certified &amp; Audited</h2></div>
+    <div class="certs">
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>ISO 9001:2015</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_2}}</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_3}}</b></div>
+      <div class="cert"><div class="ph">证书图<br>1050×1400</div><b>{{CERT_4}}</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="faq">
+  <div class="container">
+    <div class="sec-head"><div class="kicker">FAQ</div><h2>Common Questions</h2></div>
+    <div class="faq">
+      <div class="fq"><h3>What is your minimum order quantity (MOQ)?</h3>
+        <p>{{MOQ_ANSWER}}</p></div>
+      <div class="fq"><h3>Can I get a sample before placing a bulk order?</h3>
+        <p>Yes. Stock samples are free for qualified buyers (freight collect). Custom samples take 7–10 days.</p></div>
+      <div class="fq"><h3>What is your production lead time?</h3>
+        <p>{{LEAD_TIME}} for standard orders. Rush production can be arranged for urgent projects.</p></div>
+      <div class="fq"><h3>What payment terms do you accept?</h3>
+        <p>{{PAYMENT_TERMS}}</p></div>
+      <div class="fq"><h3>Do you accept OEM / ODM customization?</h3>
+        <p>Yes — size, color, material, logo printing and custom packaging are all available.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container cta-wrap">
+    <div class="cta-l">
+      <h2>Request a Quote</h2>
+      <p>Tell us what you need. Our export team reviews every inquiry personally and replies
+         with pricing, MOQ, lead time and packaging options.</p>
+      <ul>
+        <li>Reply within 12 hours, Mon–Sat GMT+8</li>
+        <li>Free samples for qualified buyers</li>
+        <li>OEM / private label supported</li>
+        <li>Third-party inspection welcome</li>
+      </ul>
+    </div>
+    <form id="inq">
+      <div class="f2"><input name="name" placeholder="Your Name *" required>
+        <input name="company" placeholder="Company"></div>
+      <div class="f2"><input name="country" placeholder="Country/Region *" required>
+        <input type="email" name="email" placeholder="Business Email *" required></div>
+      <div class="f2"><input type="tel" name="whatsapp" placeholder="WhatsApp / Phone">
+        <input name="quantity" placeholder="Estimated Quantity"></div>
+      <input name="product" placeholder="Product of Interest">
+      <textarea name="message" rows="4" placeholder="Tell us your requirements..."></textarea>
+      <button type="submit">Send Inquiry</button>
+      <p class="fmsg" id="fmsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div><div class="flogo">{{BRAND_SHORT}}<em>®</em></div>
+        <p>{{BRAND_FULL}}</p><p style="margin-top:12px">{{ADDRESS}}</p></div>
+      <div><h4>Categories</h4><a href="#">{{CAT_1_NAME}}</a><a href="#">{{CAT_2_NAME}}</a>
+        <a href="#">{{CAT_3_NAME}}</a><a href="#">{{CAT_4_NAME}}</a></div>
+      <div><h4>Company</h4><a href="#">About Us</a><a href="#">Projects</a>
+        <a href="#">FAQ</a><a href="#">Contact</a></div>
+      <div><h4>Contact</h4><a href="mailto:{{EMAIL}}">{{EMAIL}}</a><a href="tel:{{PHONE}}">{{PHONE}}</a>
+        <a href="https://wa.me/{{WHATSAPP}}">WhatsApp</a><a href="{{LINKEDIN}}">LinkedIn</a></div>
+    </div>
+    <div class="copy">&copy; 2026 {{BRAND_FULL}}. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1-.7 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 0 0-1 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+document.getElementById('burger').onclick=function(){document.getElementById('menu').classList.toggle('open')};
+document.querySelectorAll('.menu a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('open')}});
+document.querySelectorAll('.fq h3').forEach(function(h){h.onclick=function(){h.parentElement.classList.toggle('open')}});
+document.querySelectorAll('.lang [data-lang]').forEach(function(el){
+  el.onclick=function(e){e.preventDefault();var lang=el.dataset.lang;
+    document.querySelectorAll('.lang [data-lang]').forEach(function(x){x.classList.toggle('on',x===el)});
+    document.querySelectorAll('[data-en]').forEach(function(n){
+      var v=lang==='zh'?n.dataset.zh:n.dataset.en; if(v)n.textContent=v;});};
+});
+document.getElementById('inq').onsubmit=function(e){e.preventDefault();
+  var m=document.getElementById('fmsg');
+  m.textContent='✓ 预览模式：表单交互正常。正式上线后将真实提交至你的邮箱/数据库。';
+  m.style.color='#16a34a';};
+</script>
+</body>
+</html>

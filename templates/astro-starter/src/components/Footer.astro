@@ -1,0 +1,57 @@
+---
+import { SITE } from '../consts';
+import { t } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const year = new Date().getFullYear();
+const nav = [
+  { key: 'products', href: `/${lang}/products/` },
+  { key: 'projects', href: `/${lang}/projects/` },
+  { key: 'about', href: `/${lang}/about/` },
+  { key: 'faq', href: `/${lang}/faq/` },
+  { key: 'contact', href: `/${lang}/contact/` },
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>{SITE.brandShort}</h4>
+        <p>{SITE.brandFull}</p>
+        {SITE.address && <p>{SITE.address}</p>}
+        <p class="mono">{SITE.annualOutput}</p>
+      </div>
+      <div>
+        <h4>{labels.quickLinks}</h4>
+        {nav.map((item) => (
+          <p><a href={item.href}>{labels[item.key]}</a></p>
+        ))}
+      </div>
+      <div>
+        <h4>{labels.contactUs}</h4>
+        {SITE.email && <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
+        {SITE.phone && <p><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></p>}
+        {SITE.whatsapp && (
+          <p><a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener">WhatsApp</a></p>
+        )}
+      </div>
+      <div>
+        <h4>{labels.followUs}</h4>
+        {SITE.social.linkedin && <p><a href={SITE.social.linkedin} rel="noopener nofollow">LinkedIn</a></p>}
+        {SITE.social.facebook && <p><a href={SITE.social.facebook} rel="noopener nofollow">Facebook</a></p>}
+        {SITE.social.youtube && <p><a href={SITE.social.youtube} rel="noopener nofollow">YouTube</a></p>}
+        <p class="mono">{SITE.domain}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {SITE.brandFull} {labels.rights}</span>
+      <span class="mono">ISO 9001 · ASME VIII Div.1 · EN 10204 3.1</span>
+    </div>
+  </div>
+</footer>

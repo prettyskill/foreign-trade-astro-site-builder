@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#eef0ef"/>
+  <g stroke="#c4c8c6" stroke-width="2" fill="none">
+    <rect x="120" y="120" width="560" height="360"/>
+    <path d="M120 200h560M120 400h560M260 120v360M540 120v360"/>
+    <path d="M300 260h200M300 320h200M300 380h140"/>
+  </g>
+  <text x="120" y="524" fill="#8a9298" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.5">CASE PHOTO PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../ProductCard.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE, IMG } from '../../consts';
+import { t, pick } from '../../i18n';
+import { products } from '../../data/products';
+import { projects } from '../../data/projects';
+import { faq } from '../../data/faq';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = `${SITE.brandFull} | ${SITE.primaryKeyword}`;
+const description = SITE.description;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.brandFull,
+  alternateName: SITE.brandCn,
+  url: SITE.url,
+  logo: new URL(IMG.logo, SITE.url).href,
+  foundingDate: SITE.foundedYear,
+  description,
+  address: { '@type': 'PostalAddress', streetAddress: SITE.address, addressCountry: 'CN' },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.phone,
+    email: SITE.email,
+    contactType: 'sales',
+    areaServed: 'Worldwide',
+    availableLanguage: ['English', 'Chinese'],
+  },
+};
+
+const stats = [
+  { value: SITE.foundedYear, label: lang === 'zh' ? '成立年份' : 'Established' },
+  { value: SITE.factoryArea, label: lang === 'zh' ? '厂房面积' : 'Factory area' },
+  { value: SITE.annualOutput, label: lang === 'zh' ? '年产能' : 'Annual output' },
+  { value: SITE.exportCountries, label: lang === 'zh' ? '出口国家' : 'Countries served' },
+];
+
+const capability = [
+  {
+    en: 'Incoming material inspection: heat-number traceability on every plate, forging and flange; welder and WPS qualification records kept per unit.',
+    zh: '进厂材料检验：每张钢板、锻件、法兰都可追溯到炉批号；焊工与 WPS 资格记录按台归档。',
+  },
+  {
+    en: 'Rolling roundness, welding sequence and distortion control checked against the drawing, not by eye.',
+    zh: '卷圆椭圆度、焊接顺序与变形控制对照图纸核查，不靠眼看。',
+  },
+  {
+    en: 'RT / UT / PT as specified; 1.5× hydrostatic test with client witness option; helium leak test on high-pressure and hydrogenation units.',
+    zh: '按规范做 RT / UT / PT；1.5 倍水压试验可选客户见证；高压与加氢釜做氦检漏。',
+  },
+  {
+    en: 'Interior finish measured (Ra), passivation and pickling records, paint DFT and adhesion report before packing.',
+    zh: '内表面粗糙度实测（Ra）、钝化与酸洗记录、涂装膜厚与附着力报告，之后才装箱。',
+  },
+  {
+    en: 'Shipping documents: material certificates, NDT reports, pressure-test reports, dimensional record, packing list — one missing sheet stops customs.',
+    zh: '发货文件：材质证书、无损检测报告、压力试验报告、尺寸记录、装箱单——少一张，清关就卡住。',
+  },
+  {
+    en: 'Sea freight lashing plan and lifting points marked on the drawing before the vessel is crated.',
+    zh: '吊点与海运加固方案在设备装箱前就已标在图纸上。',
+  },
+];
+---
+
+<BaseLayout lang={lang} title={title} description={description} keywords={SITE.primaryKeyword} jsonLd={orgSchema}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">{SITE.hero.eyebrow}</p>
+        <h1>{SITE.hero.h1}</h1>
+        <p class="lead">{SITE.hero.sub}</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href={`/${lang}/contact/`}>{labels.getQuote}</a>
+          <a class="btn btn--ghost" href={`/${lang}/products/`}>{labels.viewProducts}</a>
+        </div>
+        <div class="chips">
+          {SITE.hero.chips.map((c) => (
+            <span class="chip">{c}</span>
+          ))}
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src={IMG.hero} alt={`${SITE.brandShort} — ${SITE.primaryKeyword}`} width="800" height="600" />
+        <figcaption>{SITE.factoryArea} · {SITE.annualOutput}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--dark section--tight">
+    <div class="container">
+      <div class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <b>{s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{labels.products}</p>
+          <h2>{lang === 'zh' ? '按工艺条件选型，不按样本目录报价' : 'Selected by process duty, not quoted from a catalogue'}</h2>
+          <p>
+            {lang === 'zh'
+              ? '同容积、不同介质与工况，釜型、材质、搅拌与密封全部不同。先把你的压力、温度、介质说清楚，再谈价格。'
+              : 'Same volume, different medium and duty — different vessel, material, agitator and seal. Tell us pressure, temperature and medium first; price comes after.'}
+          </p>
+        </div>
+        <a class="btn btn--ghost" href={`/${lang}/products/`}>{labels.allProducts}</a>
+      </div>
+      <div class="grid grid--3">
+        {products.map((p) => <ProductCard lang={lang} slug={p.slug} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--steel">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{labels.capability}</p>
+        <h2>{lang === 'zh' ? '质量控制不是成本，是客户的停机保险' : 'Quality control is not a cost — it is your downtime insurance'}</h2>
+        <p>
+          {lang === 'zh'
+            ? '反应釜出厂前，上面每一道工序都有记录。图纸阶段的错，比车间里的错便宜一百倍——所以我们在图纸阶段就把话说清楚。'
+            : 'Every step below is recorded before a reactor leaves the shop. A mistake caught on the drawing costs a hundred times less than the same mistake found in the workshop.'}
+        </p>
+        <a class="btn btn--primary" href={`/${lang}/about/`}>{labels.about}</a>
+      </div>
+      <div>
+        <ul class="checklist">
+          {capability.map((c) => (
+            <li>{pick(c, lang)}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{labels.projects}</p>
+          <h2>{lang === 'zh' ? '已交付项目（匿名可，数字必须真）' : 'Delivered projects — anonymised where required, but the numbers are real'}</h2>
+        </div>
+        <a class="btn btn--ghost" href={`/${lang}/projects/`}>{labels.allCases}</a>
+      </div>
+      {projects.slice(0, 3).map((p) => (
+        <div class="case">
+          <div>
+            <div class="case-year mono">{p.year}</div>
+            <div class="mono" style="font-size:0.78rem;color:var(--muted)">{pick(p.industry, lang)}</div>
+          </div>
+          <div>
+            <h3>{pick(p.title, lang)}</h3>
+            <p style="color:var(--ink-3);margin-top:8px">{pick(p.scope, lang)}</p>
+            <div class="case-metrics">
+              {p.metrics.map((m) => (
+                <div class="case-metric">
+                  <b>{m.value}</b>
+                  <span>{pick(m.label, lang)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{labels.faq}</p>
+          <h2>{lang === 'zh' ? '客户最常问的几件事' : 'What buyers ask first'}</h2>
+        </div>
+        <a class="btn btn--ghost" href={`/${lang}/faq/`}>{labels.faq}</a>
+      </div>
+      {faq.slice(0, 4).map((item) => (
+        <details class="faq-item">
+          <summary>{pick(item.q, lang)}</summary>
+          <p>{pick(item.a, lang)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="home" />
+</BaseLayout>

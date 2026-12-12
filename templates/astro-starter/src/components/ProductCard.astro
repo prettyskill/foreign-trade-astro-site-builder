@@ -1,0 +1,33 @@
+---
+import { t } from '../i18n';
+import { getProduct } from '../data/products';
+
+interface Props {
+  lang: string;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const labels = t(lang);
+const product = getProduct(slug);
+
+if (!product) {
+  throw new Error(`Unknown product slug: ${slug}`);
+}
+
+const title = product.title[lang] ?? product.title.en;
+const summary = product.summary[lang] ?? product.summary.en;
+const category = product.category[lang] ?? product.category.en;
+---
+
+<article class="card">
+  <div class="card-media">
+    <img src={product.image} alt={title} loading="lazy" width="640" height="480" />
+  </div>
+  <div class="card-body">
+    <span class="card-kicker">{category}</span>
+    <h3><a href={`/${lang}/products/${product.slug}/`}>{title}</a></h3>
+    <p>{summary}</p>
+    <a class="card-link" href={`/${lang}/products/${product.slug}/`}>{labels.learnMore}</a>
+  </div>
+</article>

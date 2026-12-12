@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#1c232b" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0e1116"/>
+  <rect width="1200" height="630" fill="url(#g)" opacity="0.5"/>
+  <g stroke="#d9480f" stroke-width="3" fill="none" opacity="0.9">
+    <rect x="830" y="180" width="220" height="270"/>
+    <path d="M830 180c0-24 220-24 220 0M830 450c0 24 220 24 220 0"/>
+    <path d="M940 156v314"/>
+    <path d="M880 360h120"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui" fill="#fff">
+    <text x="90" y="250" font-size="62" font-weight="700" letter-spacing="-1">__BRAND_SHORT__</text>
+    <text x="90" y="312" font-size="30" fill="#a9b0b6">Pressure vessels built to process,</text>
+    <text x="90" y="356" font-size="30" fill="#a9b0b6">not to a catalogue</text>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="18" fill="#5a646c" letter-spacing="2">
+    <text x="90" y="470">ASME VIII DIV.1 · GB/T 150 · EN 10204 3.1</text>
+  </g>
+</svg>

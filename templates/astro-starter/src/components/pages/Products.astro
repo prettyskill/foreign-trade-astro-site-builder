@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ProductCard from '../ProductCard.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t } from '../../i18n';
+import { products } from '../../data/products';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = lang === 'zh' ? `${labels.products} | ${SITE.brandShort}` : `${labels.products} | ${SITE.brandShort}`;
+const description =
+  lang === 'zh'
+    ? `${SITE.brandShort} 反应釜系列：夹套搅拌釜、磁力加氢釜、衬里防腐釜，容积 5L–30,000L，设计压力至 20MPa，按 ASME VIII Div.1 / GB/T 150 制造。`
+    : `${SITE.brandShort} reactors: jacketed stirred vessels, magnetic-drive hydrogenation autoclaves and lined corrosion-resistant reactors, 5 L – 30,000 L, up to 20 MPa, built to ASME VIII Div.1 / GB/T 150.`;
+---
+
+<BaseLayout lang={lang} title={title} description={description} keywords={SITE.primaryKeyword}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.products }]} />
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{SITE.primaryKeyword}</p>
+      <h1>{lang === 'zh' ? '反应釜系列' : 'Reactor range'}</h1>
+      <p>
+        {lang === 'zh'
+          ? '每一款都有明确的容积、压力、温度边界。超出边界的工况我们不会硬报——会先告诉你哪里不行。'
+          : 'Every model below states its volume, pressure and temperature boundary. Where your duty sits outside it, we say so instead of quoting anyway.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {products.map((p) => <ProductCard lang={lang} slug={p.slug} />)}
+      </div>
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="products" />
+</BaseLayout>

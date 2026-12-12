@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t, pick } from '../../i18n';
+import { projects } from '../../data/projects';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = `${labels.projects} | ${SITE.brandShort}`;
+const description =
+  lang === 'zh'
+    ? `${SITE.brandShort} 已交付的反应釜项目：加氢釜、复合板釜、高温釜，含容积、压力、温度与交付年份。`
+    : `Reactors delivered by ${SITE.brandShort}: hydrogenation autoclaves, clad-plate and high-temperature vessels, with volume, pressure, temperature and delivery year.`;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.projects }]} />
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{labels.projects}</p>
+      <h1>{lang === 'zh' ? '工程案例' : 'Projects & cases'}</h1>
+      <p>
+        {lang === 'zh'
+          ? '客户名称按保密协议匿名的，就用"某石化企业"。但容积、压力、温度、台数、年份一个都不虚标——这些数字才是工程师判断你有没有干过活的东西。'
+          : 'Where the NDA requires it, the client is described generically. Volumes, pressures, temperatures, unit counts and years are exact — those are the numbers an engineer uses to judge whether you have actually built one.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {projects.map((p) => (
+        <article class="case">
+          <div>
+            <div class="case-year mono">{p.year}</div>
+            <div class="mono" style="font-size:0.78rem;color:var(--muted)">{pick(p.industry, lang)}</div>
+          </div>
+          <div>
+            <h2 style="font-size:1.2rem">{pick(p.title, lang)}</h2>
+            <p style="color:var(--ink-3);margin-top:10px">{pick(p.scope, lang)}</p>
+            <p style="color:var(--muted)">{pick(p.result, lang)}</p>
+            <div class="case-metrics">
+              {p.metrics.map((m) => (
+                <div class="case-metric">
+                  <b>{m.value}</b>
+                  <span>{pick(m.label, lang)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="projects" />
+</BaseLayout>

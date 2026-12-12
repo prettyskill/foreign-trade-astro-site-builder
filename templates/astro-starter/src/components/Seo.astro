@@ -1,0 +1,62 @@
+---
+import { SITE, IMG } from '../consts';
+import { LOCALES, t, switchLangPath } from '../i18n';
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  keywords?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { lang, title, description, keywords, image, jsonLd, noindex = false } = Astro.props;
+const labels = t(lang);
+const site = Astro.site ?? new URL(SITE.url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image ?? IMG.og, site).href;
+
+// 每个语种对应同一路径的另一种语言版本，输出 hreflang
+const alternates = LOCALES.map((l) => ({
+  lang: t(l).langHtml,
+  href: new URL(switchLangPath(Astro.url.pathname, l), site).href,
+}));
+const xDefault = alternates[0]?.href ?? canonical;
+
+const schemas: Record<string, unknown>[] = [];
+if (Array.isArray(jsonLd)) {
+  schemas.push(...jsonLd);
+} else if (jsonLd) {
+  schemas.push(jsonLd);
+}
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{keywords && <meta name="keywords" content={keywords} />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical} />
+
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+<link rel="alternate" hreflang="x-default" href={xDefault} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.brandFull} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={labels.langHtml.replace('-', '_')} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+{schemas.map((s) => (
+  <script type="application/ld+json" set:html={JSON.stringify(s)} />
+))}

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t, pick } from '../../i18n';
+import { faq } from '../../data/faq';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = `${labels.faq} | ${SITE.brandShort}`;
+const description =
+  lang === 'zh'
+    ? '起订量、交期、设计规范、材质选择、随机文件、海外安装调试——反应釜采购最常问的六个问题。'
+    : 'MOQ, lead time, design codes, material selection, shipping documents and overseas commissioning — the six questions buyers ask before placing a reactor order.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: pick(item.q, lang),
+    acceptedAnswer: { '@type': 'Answer', text: pick(item.a, lang) },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} jsonLd={faqSchema}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.faq }]} />
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{labels.faq}</p>
+      <h1>{lang === 'zh' ? '常见问题' : 'Frequently asked questions'}</h1>
+      <p>
+        {lang === 'zh'
+          ? '这些不是营销问答，是我们每单都要回答一遍的真问题。'
+          : 'Not marketing Q&A — these are the questions that come up on every single order.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {faq.map((item) => (
+        <details class="faq-item">
+          <summary>{pick(item.q, lang)}</summary>
+          <p>{pick(item.a, lang)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="faq" />
+</BaseLayout>

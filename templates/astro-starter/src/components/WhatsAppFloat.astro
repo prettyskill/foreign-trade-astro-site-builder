@@ -1,0 +1,26 @@
+---
+import { SITE } from '../consts';
+import { t } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const href = SITE.whatsapp
+  ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+      lang === 'zh' ? '你好，我想咨询反应釜选型与报价。' : 'Hi, I would like to discuss a reactor specification and price.'
+    )}`
+  : null;
+---
+
+{
+  href && (
+    <a class="wa-float" href={href} target="_blank" rel="noopener" aria-label={`WhatsApp ${labels.contact}`}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1-.7 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3 3 0 0 0-1 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z" />
+      </svg>
+    </a>
+  )
+}

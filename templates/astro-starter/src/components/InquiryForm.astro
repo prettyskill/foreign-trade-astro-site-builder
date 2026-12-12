@@ -1,0 +1,124 @@
+---
+import { SITE } from '../consts';
+import { t } from '../i18n';
+import { products } from '../data/products';
+
+interface Props {
+  lang: string;
+  /** 用于区分来源页，进邮件正文 */
+  source: string;
+}
+
+const { lang, source } = Astro.props;
+const labels = t(lang);
+const okMsg =
+  lang === 'zh'
+    ? '已收到，我们会在 12 个工作小时内回复。'
+    : 'Received. We will reply within 12 working hours.';
+const errMsg =
+  lang === 'zh'
+    ? '提交失败，请直接发邮件给我们。'
+    : 'Submission failed. Please email us directly.';
+---
+
+<section class="section inquiry" id="inquiry">
+  <div class="container inquiry-wrap">
+    <div>
+      <p class="eyebrow">RFQ</p>
+      <h2>{labels.inquiryTitle}</h2>
+      <p>{labels.inquirySub}</p>
+    </div>
+
+    <form
+      class="inquiry-form"
+      data-inquiry
+      data-key={SITE.web3formsKey}
+      data-ok={okMsg}
+      data-err={errMsg}
+      data-source={source}
+      data-mailto={SITE.email}
+      method="POST"
+      action="https://api.web3forms.com/submit"
+    >
+      <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+      <input type="hidden" name="subject" value={`Website inquiry — ${source}`} />
+      <input type="hidden" name="from_name" value={SITE.brandShort} />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <input name="name" placeholder={labels.formName} required autocomplete="name" />
+      <input name="company" placeholder={labels.formCompany} autocomplete="organization" />
+      <input name="country" placeholder={labels.formCountry} required autocomplete="country-name" />
+      <input type="email" name="email" placeholder={labels.formEmail} required autocomplete="email" />
+      <input name="phone" placeholder={labels.formPhone} autocomplete="tel" />
+      <select name="product">
+        <option value="">{labels.formProduct}</option>
+        {products.map((p) => (
+          <option value={p.slug}>{p.title[lang] ?? p.title.en}</option>
+        ))}
+      </select>
+      <input name="quantity" placeholder={labels.formQty} inputmode="numeric" />
+      <textarea class="full" name="message" rows="5" placeholder={labels.formMessage} required></textarea>
+      <button type="submit">{labels.formSubmit}</button>
+      <p class="form-msg" data-inquiry-msg role="status"></p>
+      <p class="form-note">{labels.formNote}</p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-inquiry]');
+    if (!form) return;
+    var btn = form.querySelector('button[type="submit"]');
+    var msg = form.querySelector('[data-inquiry-msg]');
+    var key = form.getAttribute('data-key') || '';
+    var mailto = form.getAttribute('data-mailto') || '';
+
+    form.addEventListener('submit', function (e) {
+      // 没配 Web3Forms key 时退回邮件客户端，不能让客户白填
+      if (!key) {
+        e.preventDefault();
+        var data = new FormData(form);
+        var body = [];
+        data.forEach(function (v, k) {
+          if (k !== 'access_key' && k !== 'botcheck' && v) body.push(k + ': ' + v);
+        });
+        window.location.href =
+          'mailto:' + mailto + '?subject=' + encodeURIComponent('Website inquiry') +
+          '&body=' + encodeURIComponent(body.join('\n'));
+        return;
+      }
+      e.preventDefault();
+      btn.disabled = true;
+      msg.textContent = '...';
+      msg.removeAttribute('data-state');
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+      })
+        .then(function (r) {
+          return r.json().catch(function () {
+            return { success: r.ok };
+          });
+        })
+        .then(function (r) {
+          if (r && r.success) {
+            form.reset();
+            msg.textContent = form.getAttribute('data-ok');
+            msg.setAttribute('data-state', 'ok');
+          } else {
+            msg.textContent = form.getAttribute('data-err');
+            msg.setAttribute('data-state', 'err');
+          }
+        })
+        .catch(function () {
+          msg.textContent = form.getAttribute('data-err');
+          msg.setAttribute('data-state', 'err');
+        })
+        .then(function () {
+          btn.disabled = false;
+        });
+    });
+  })();
+</script>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t } from '../../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const title = `${labels.contact} | ${SITE.brandShort}`;
+const description =
+  lang === 'zh'
+    ? `联系 ${SITE.brandFull}：${SITE.email}，${SITE.phone}。提供有效容积、介质、设计压力与温度，12 个工作小时内回复选型与报价。`
+    : `Contact ${SITE.brandFull}: ${SITE.email}, ${SITE.phone}. Send volume, medium, design pressure and temperature; reply within 12 working hours.`;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.contact }]} />
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{labels.contact}</p>
+      <h1>{lang === 'zh' ? '联系我们' : 'Talk to an engineer'}</h1>
+      <p>
+        {lang === 'zh'
+          ? '写清介质、有效容积、设计压力与温度，我们会直接给选型建议和价格——不是先发一版样本让你自己挑。'
+          : 'Give us medium, working volume, design pressure and temperature. You get a sizing recommendation and a price — not a catalogue to choose from.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid--4">
+        <div class="card">
+          <div class="card-body">
+            <span class="card-kicker">Email</span>
+            <p style="color:var(--ink);font-size:1rem"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p>{lang === 'zh' ? '技术问题请附工艺条件表' : 'Attach your process data sheet for technical questions'}</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-kicker">Phone / WhatsApp</span>
+            <p style="color:var(--ink);font-size:1rem">
+              <a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener">{SITE.phone}</a>
+            </p>
+            <p>{lang === 'zh' ? '周一至周六 GMT+8' : 'Mon–Sat, GMT+8'}</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-kicker">Factory</span>
+            <p style="color:var(--ink);font-size:1rem">{SITE.addressCn}</p>
+            <p>{lang === 'zh' ? '可安排验厂与出厂验收' : 'Factory audits and FAT welcome'}</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-kicker">{lang === 'zh' ? '回复时效' : 'Response time'}</span>
+            <p style="color:var(--ink);font-size:1rem">≤ 12 h</p>
+            <p>{lang === 'zh' ? '工作日内的询盘 12 小时内回复' : 'Inquiries answered within 12 working hours'}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source="contact" />
+</BaseLayout>

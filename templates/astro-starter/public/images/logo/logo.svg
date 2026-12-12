@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48">
+  <rect width="48" height="48" fill="#0e1116"/>
+  <path d="M17 13v14a7 7 0 0 0 14 0V13" fill="none" stroke="#d9480f" stroke-width="2.6"/>
+  <path d="M17 13h14M24 34v5M19 39h10" stroke="#fff" stroke-width="2" fill="none"/>
+  <text x="60" y="30" font-family="ui-sans-serif, system-ui" font-size="19" font-weight="700" fill="#0e1116">__BRAND_SHORT__</text>
+</svg>

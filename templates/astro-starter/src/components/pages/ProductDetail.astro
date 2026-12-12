@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import InquiryForm from '../InquiryForm.astro';
+import { SITE } from '../../consts';
+import { t, pick } from '../../i18n';
+import { getProduct, products } from '../../data/products';
+
+interface Props {
+  lang: string;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const labels = t(lang);
+const product = getProduct(slug);
+if (!product) throw new Error(`Unknown product slug: ${slug}`);
+
+const name = pick(product.title, lang);
+const summary = pick(product.summary, lang);
+const title = `${name} | ${SITE.brandShort}`;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  description: summary,
+  image: new URL(product.image, SITE.url).href,
+  brand: { '@type': 'Brand', name: SITE.brandFull },
+  category: pick(product.category, lang),
+  manufacturer: { '@type': 'Organization', name: SITE.brandFull, url: SITE.url },
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/InStock',
+    priceCurrency: 'USD',
+    price: '0',
+    priceValidUntil: '2030-12-31',
+    url: new URL(`/${lang}/products/${product.slug}/`, SITE.url).href,
+    description: 'Price on specification — request a quotation',
+  },
+};
+
+const others = products.filter((p) => p.slug !== product.slug);
+---
+
+<BaseLayout lang={lang} title={title} description={summary} keywords={`${name}, ${SITE.primaryKeyword}`} image={product.image} jsonLd={productSchema}>
+  <Breadcrumbs lang={lang} items={[{ label: labels.products, href: `/${lang}/products/` }, { label: name }]} />
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{pick(product.category, lang)}</p>
+      <h1>{name}</h1>
+      <p>{summary}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <figure class="hero-media" style="margin:0">
+          <img src={product.image} alt={name} width="800" height="640" />
+          <figcaption>{SITE.brandShort} · {pick(product.category, lang)}</figcaption>
+        </figure>
+        <h2 style="margin-top:34px;font-size:1.25rem">{labels.applications}</h2>
+        <ul class="checklist" style="margin-top:14px">
+          {pick(product.applications, lang).map((a) => (
+            <li>{a}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 style="font-size:1.25rem;margin-bottom:16px">{labels.specs}</h2>
+        <table class="spec-table">
+          <tbody>
+            {product.specs.map((s) => (
+              <tr>
+                <th>{pick(s.label, lang)}</th>
+                <td>{s.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h2 style="font-size:1.25rem;margin:30px 0 14px">{lang === 'zh' ? '设计要点' : 'Design notes'}</h2>
+        <ul class="checklist">
+          {pick(product.highlights, lang).map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+        <a class="btn btn--primary" style="margin-top:24px" href={`/${lang}/contact/`}>{labels.getQuote}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--steel section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{labels.products}</p>
+          <h2>{lang === 'zh' ? '其他釜型' : 'Other reactor types'}</h2>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {others.map((p) => (
+          <article class="card">
+            <div class="card-body">
+              <span class="card-kicker">{pick(p.category, lang)}</span>
+              <h3><a href={`/${lang}/products/${p.slug}/`}>{pick(p.title, lang)}</a></h3>
+              <p>{pick(p.summary, lang)}</p>
+              <a class="card-link" href={`/${lang}/products/${p.slug}/`}>{labels.learnMore}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <InquiryForm lang={lang} source={`product:${product.slug}`} />
+</BaseLayout>

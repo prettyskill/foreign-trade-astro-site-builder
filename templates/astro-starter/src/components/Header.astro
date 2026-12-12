@@ -1,0 +1,78 @@
+---
+import { SITE } from '../consts';
+import { LOCALES, t, switchLangPath } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const labels = t(lang);
+const path = Astro.url.pathname;
+
+const nav = [
+  { key: 'home', href: `/${lang}/` },
+  { key: 'products', href: `/${lang}/products/` },
+  { key: 'projects', href: `/${lang}/projects/` },
+  { key: 'about', href: `/${lang}/about/` },
+  { key: 'faq', href: `/${lang}/faq/` },
+  { key: 'contact', href: `/${lang}/contact/` },
+] as const;
+
+function isActive(href: string): boolean {
+  if (href === `/${lang}/`) return path === href;
+  return path.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-meta">
+        {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+        {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>}
+        <span>{SITE.foundedYear} · {SITE.exportCountries} countries</span>
+      </div>
+      <nav class="lang-switch" aria-label="Language">
+        {LOCALES.map((l) =>
+          l === lang ? (
+            <span aria-current="page">{t(l).langName}</span>
+          ) : (
+            <a href={switchLangPath(path, l)} hreflang={t(l).langHtml}>{t(l).langName}</a>
+          )
+        )}
+      </nav>
+    </div>
+  </div>
+
+  <div class="container nav-inner">
+    <a class="logo" href={`/${lang}/`}>
+      <span class="logo-mark">{SITE.brandShort.slice(0, 2).toUpperCase()}</span>
+      <span>{SITE.brandShort}</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {labels[item.key]}
+        </a>
+      ))}
+    </nav>
+    <a class="btn btn--primary nav-cta" href={`/${lang}/contact/`}>{labels.quote}</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      ☰
+    </button>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.querySelector('[data-nav-toggle]');
+    var nav = document.getElementById('mainNav');
+    if (!btn || !nav) return;
+    btn.addEventListener('click', function () {
+      var open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  })();
+</script>
