@@ -166,6 +166,7 @@ Supabase 控制台的 Table Editor 即可；要更好用，另建只读页面走
 | 中文页显示豆腐块/错字 | 字体未含中文，或 `dir` 配错 | 模板用系统字体栈，含 `Noto Sans SC` / `Microsoft YaHei` |
 | 表单提交 403 | Web3Forms key 无效或未激活域名 | 换 key；或先留空让表单走 `mailto` 回退 |
 | 部署成功但样式丢失 | `_headers` 里把 CSS 缓存成不可变，改样式后没换文件名 | 只对 `/_astro/*` 用 immutable，别对 `/*.css` 全量 |
+| `push` 报 403 `Permission ... denied to <A>`，但仓库属于 `<B>` | HTTPS remote 用的是 Windows 凭据管理器里 A 账号的令牌 | 改用该仓库所有者的 SSH remote（`git@github.com:<B>/<repo>.git`）；先 `ssh -T git@github.com` 确认返回的是哪个账号 |
 
 ---
 
